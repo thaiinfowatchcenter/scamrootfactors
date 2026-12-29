@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<link rel="icon" href="data:," />
+<title>Scam Root Factors — Thai Info Watch</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body {
+    margin: 0; background: #121212; color: #e8e8e8;
+    font-family: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, "Mali", monospace;
+    font-size: 15px; line-height: 1.65;
+    padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+  }
+  ::selection { background: #e8e8e8; color: #121212; }
+  a { color: #e8e8e8; }
+  button, select, summary, input { min-height: 2.25rem; font: inherit; }
+  .wrap {
+    max-width: 1260px; margin: 0 auto; padding: 44px 32px 72px;
+    display: grid; grid-template-columns: 212px minmax(0, 1fr); gap: 60px; align-items: start;
+  }
+  /* ---- left commits rail ---- */
+  .rail { position: sticky; top: 44px; }
+  .rail h2, .eyebrow {
+    font-size: 11px; font-weight: 400; letter-spacing: .32em; text-transform: uppercase; color: #9a9a9a; margin: 0;
+  }
+  .rail ol { list-style: none; margin: 30px 0 0; padding: 0; position: relative; }
+  .rail ol::before { content: ""; position: absolute; left: 6px; top: 10px; bottom: 14px; width: 1px; background: #3a3a3a; }
+  .rail li { position: relative; padding: 0 0 26px 30px; }
+  .rail li:last-child { padding-bottom: 0; }
+  .rail .dot {
+    position: absolute; left: 0; top: 5px; width: 13px; height: 13px; border-radius: 50%;
+    border: 2px solid #cfcfcf; background: #121212;
+  }
+  .rail li.head .dot, .rail li.merge .dot { background: #e8e8e8; }
+  .rail a { text-decoration: none; display: block; padding: 2px 0; }
+  .rail a:hover .rail-name, .rail a:focus-visible .rail-name { text-decoration: underline; text-underline-offset: 4px; }
+  .rail-name { display: block; font-size: 14px; color: #f0f0f0; line-height: 1.45; }
+  .rail-meta { display: block; font-size: 12px; color: #8a8a8a; margin-top: 3px; }
+  /* ---- main column ---- */
+  main { min-width: 0; }
+  h1 {
+    font-family: "Mali", ui-monospace, monospace; font-weight: 700;
+    font-size: clamp(34px, 4.6vw, 52px); line-height: 1.18; margin: 16px 0 0; color: #fff;
+    letter-spacing: -.01em; max-width: 15ch;
+  }
+  .lede { color: #c9c9c9; font-size: 16.5px; line-height: 1.75; max-width: 62ch; margin: 26px 0 0; }
+  .lede strong { color: #fff; font-weight: 600; }
+  .toolbar {
+    display: flex; flex-wrap: wrap; gap: 10px; margin-top: 34px; padding-top: 26px;
+    border-top: 1px solid #2e2e2e;
+  }
+  .toolbar input[type="search"] {
+    flex: 1 1 220px; background: #1a1a1a; border: 1px solid #2e2e2e; border-radius: 9px;
+    color: #e8e8e8; padding: 9px 14px; font-size: 14px; min-width: 0;
+  }
+  .toolbar select, .toolbar button {
+    background: #1a1a1a; border: 1px solid #2e2e2e; border-radius: 9px; color: #e8e8e8;
+    padding: 9px 14px; font-size: 14px; cursor: pointer;
+  }
+  .toolbar button:hover, .toolbar select:hover { border-color: #4a4a4a; }
+  .toolbar input:focus-visible, .toolbar select:focus-visible, .toolbar button:focus-visible,
+  summary:focus-visible, .rail a:focus-visible { outline: 2px solid #e8e8e8; outline-offset: 2px; }
+  .count { color: #8a8a8a; font-size: 13px; margin: 16px 0 0; }
+  section.cat { margin-top: 58px; scroll-margin-top: 28px; }
+  section.cat > h2 {
+    font-family: "Mali", ui-monospace, monospace; font-weight: 700; color: #fff;
+    font-size: clamp(23px, 3vw, 31px); line-height: 1.3; margin: 0 0 20px;
+  }
+  section.cat > h2 .file { color: #9a9a9a; font-weight: 500; }
+  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .card {
+    background: #1a1a1a; border: 1px solid #2e2e2e; border-radius: 14px; padding: 20px 20px 14px;
+    display: flex; flex-direction: column;
+  }
+  .card .meta { font-size: 11px; letter-spacing: .22em; text-transform: uppercase; color: #9a9a9a; }
+  .card h3 {
+    font-family: "Mali", ui-monospace, monospace; font-size: 17.5px; font-weight: 700;
+    line-height: 1.45; color: #fff; margin: 12px 0 0;
+  }
+  .card details { margin-top: auto; padding-top: 16px; }
+  .card summary {
+    cursor: pointer; list-style: none; color: #c9c9c9; font-size: 13.5px;
+    border-top: 1px solid #2e2e2e; padding: 12px 2px 6px; display: flex; align-items: center; gap: 8px;
+  }
+  .card summary::-webkit-details-marker { display: none; }
+  .card summary::before { content: "▸"; font-size: 12px; color: #9a9a9a; }
+  .card details[open] summary::before { content: "▾"; }
+  .card summary:hover { color: #fff; }
+  .card details p { color: #c9c9c9; font-size: 14.5px; line-height: 1.75; margin: 8px 0 10px; }
+  .note {
+    background: #1a1a1a; border: 1px solid #2e2e2e; border-radius: 14px;
+    padding: 22px 24px; margin-top: 20px; color: #c9c9c9; font-size: 14.5px; line-height: 1.8;
+  }
+  .note a { text-underline-offset: 4px; }
+  .empty {
+    display: none; background: #1a1a1a; border: 1px solid #2e2e2e; border-radius: 14px;
+    padding: 26px 24px; margin-top: 40px; color: #c9c9c9;
+  }
+  .closing {
+    border-left: 3px solid #e8e8e8; padding-left: 22px; margin-top: 72px;
+    font-family: "Mali", ui-monospace, monospace; font-weight: 700; color: #fff;
+    font-size: clamp(24px, 3.4vw, 36px); line-height: 1.35; max-width: 26ch;
+  }
+  footer { margin-top: 34px; font-size: 11px; letter-spacing: .34em; color: #9a9a9a; }
+  [hidden] { display: none !important; }
+  @media (max-width: 900px) {
+    .wrap { grid-template-columns: 1fr; gap: 34px; padding: 30px 20px 60px; }
+    .rail { position: static; }
+    .rail ol { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 18px; }
+    .rail ol::before { display: none; }
+    .rail li { padding: 0 0 0 22px; }
+    .rail .dot { top: 6px; width: 11px; height: 11px; }
+    .rail-meta { display: none; }
+    .rail a { padding: 6px 0; }
+    .grid { grid-template-columns: 1fr; }
+    h1 { max-width: none; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="rail" aria-label="Categories">
+    <h2>Commits on main</h2>
+    <ol>
+      <li class="head"><span class="dot"></span><a href="#top"><span class="rail-name">44 factors</span><span class="rail-meta">44fac · HEAD</span></a></li>
+      <li><span class="dot"></span><a href="#cat-a"><span class="rail-name">A · Bases of operation</span><span class="rail-meta">factors 1–6</span></a></li>
+      <li><span class="dot"></span><a href="#cat-b"><span class="rail-name">B · Financial system</span><span class="rail-meta">factors 7–10</span></a></li>
+      <li><span class="dot"></span><a href="#cat-c"><span class="rail-name">C · Telecom &amp; technology</span><span class="rail-meta">factors 11–14</span></a></li>
+      <li><span class="dot"></span><a href="#cat-d"><span class="rail-name">D · Leaked personal data</span><span class="rail-meta">factor 15</span></a></li>
+      <li><span class="dot"></span><a href="#cat-e"><span class="rail-name">E · Public-side factors</span><span class="rail-meta">factors 16–18</span></a></li>
+      <li><span class="dot"></span><a href="#cat-f"><span class="rail-name">F · Law enforcement</span><span class="rail-meta">factors 19–21</span></a></li>
+      <li><span class="dot"></span><a href="#cat-g"><span class="rail-name">G · Migrant workers</span><span class="rail-meta">factors 22–26</span></a></li>
+      <li><span class="dot"></span><a href="#cat-h"><span class="rail-name">H · Citizenship &amp; ID documents</span><span class="rail-meta">factors 27–30</span></a></li>
+      <li><span class="dot"></span><a href="#cat-i"><span class="rail-name">I · Fake-parent registration</span><span class="rail-meta">factors 31–34</span></a></li>
+      <li><span class="dot"></span><a href="#cat-j"><span class="rail-name">J · Sham marriages</span><span class="rail-meta">factors 35–38</span></a></li>
+      <li class="merge"><span class="dot"></span><a href="#cat-k"><span class="rail-name">K · Clean-energy &amp; smart-city</span><span class="rail-meta">factors 39–44 · merge</span></a></li>
+    </ol>
+  </nav>
+
+  <main id="top">
+    <p class="eyebrow">Scam-root-factors/44-factors.md · 44 factors · 11 categories</p>
+    <h1>Scam Root Factors</h1>
+    <p class="lede"><strong>Root factors 1–44 in 11 categories.</strong> This is the root factors behind the scam industry in Thailand — factors 1–44 in 11 categories, from the cross-border compounds and mule accounts to fake-parent registrations, sham marriages, and clean-energy cover projects.</p>
+
+    <div class="toolbar" role="search">
+      <input type="search" id="q" placeholder="Search / ค้นหา" aria-label="Search factors">
+      <select id="catFilter" aria-label="Filter by category">
+        <option value="">All categories</option>
+        <option value="a">Category A</option><option value="b">Category B</option>
+        <option value="c">Category C</option><option value="d">Category D</option>
+        <option value="e">Category E</option><option value="f">Category F</option>
+        <option value="g">Category G</option><option value="h">Category H</option>
+        <option value="i">Category I</option><option value="j">Category J</option>
+        <option value="k">Category K</option>
+      </select>
+      <button type="button" id="expandAll">Expand all</button>
+      <button type="button" id="collapseAll">Collapse all</button>
+    </div>
+    <p class="count" id="count" aria-live="polite">Showing 44 of 44 factors</p>
+    <div class="empty" id="empty">No factor matches that search. Clear the search or choose “All categories”.</div>
+
+    <section class="cat" id="cat-a" data-cat="a">
+      <h2><span class="file">category-a.md —</span> Bases of Operation Both Inside and Outside Thailand</h2>
+      <div class="grid">
+        <article class="card" data-cat="a"><p class="meta">Factor 1 · Category A</p><h3>Large scam centers are located in neighboring countries and moving to Thailand</h3>
+          <details><summary>Read factor 1</summary><p>Large scam centers are located in neighboring countries and moving to Thailand. UNODC reports place the main compounds in Cambodia (Sihanoukville, Poipet, Bavet), Myanmar (Myawaddy, Shwe Kokko), Laos (Golden Triangle Special Economic Zone), and moving to Thailand. They grew out of casinos and online gambling businesses in areas with weak regulation.</p></details></article>
+        <article class="card" data-cat="a"><p class="meta">Factor 2 · Category A</p><h3>Territories protected by armed groups and influential figures</h3>
+          <details><summary>Read factor 2</summary><p>Territories protected by armed groups and influential figures. Many compounds operate under the protection of ethnic armed groups and local casino-building owners, in exchange for rent and a share of the revenue. In May 2025, the US Treasury sanctioned the Karen National Army (KNA) and its leader, stating that they facilitated scam centers. On the Poipet side, Thai police previously sought an arrest warrant for the owner of a casino building that gangs used as a base.</p></details></article>
+        <article class="card" data-cat="a"><p class="meta">Factor 3 · Category A</p><h3>Thais are both perpetrators and victims</h3>
+          <details><summary>Read factor 3</summary><p>Thais are both perpetrators and victims. It is not only foreigners scamming Thais. In March 2025, Cambodian authorities arrested 119 Thais in Poipet and prosecuted 115 of them as a “Thai call-center gang” that scammed fellow Thais. At the same time, thousands of other Thais were tricked into working in the same compounds, had their documents seized, and were forced to work there.</p></details></article>
+        <article class="card" data-cat="a"><p class="meta">Factor 4 · Category A</p><h3>The compounds’ infrastructure came from the Thai side for years</h3>
+          <details><summary>Read factor 4</summary><p>The compounds’ infrastructure came from the Thai side for years. The Myanmar-side compounds ran on electricity, internet, and fuel sold across the border from Thailand (electricity sales revenue of around 600 million baht per year, according to an AP report). Thailand only ordered power, internet, and fuel cut to 5 border points on February 5, 2025, after pressure from both inside and outside the country. Meanwhile, an investigative report by Justice for Myanmar states that Thai businesses, both state-owned and private, contributed to the scam industry’s expansion, and that corrupt Thai officials are part of the problem.</p></details></article>
+        <article class="card" data-cat="a"><p class="meta">Factor 5 · Category A</p><h3>Bases of operation inside Thailand itself</h3>
+          <details><summary>Read factor 5</summary><p>Bases of operation inside Thailand itself. When neighboring countries crack down, gangs move their bases into Thailand. Most recently, on October 19, 2026, Immigration Police together with South Korean police raided several houses in Bangkok (Lat Phrao–Huai Khwang, Watcharapol, Ratchada–Rama 9, Sai Mai) and arrested a network of Chinese and South Korean nationals who impersonated Korean prosecutors to scam victims in Korea, causing over 100 million baht in losses. Earlier, there was also a case of a gang that fled Cambodia and set up bases in condos in Pattaya and Bangkok, defrauding around 500 million baht.</p></details></article>
+        <article class="card" data-cat="a"><p class="meta">Factor 6 · Category A</p><h3>Transnational networks that relocate quickly</h3>
+          <details><summary>Read factor 6</summary><p>Transnational networks that relocate quickly. A franchise-style structure: when one base is shut down, the people, equipment, and victim databases can move to a new location or across to another country within days. News reports in October 2026 found that a gang formerly based in Cambodia and Vietnam had relocated to set up a center at a resort in Malaysia, using Starlink satellite internet to evade detection by authorities.</p></details></article>
+      </div>
+    </section>
+
+    <section class="cat" id="cat-b" data-cat="b">
+      <h2><span class="file">category-b.md —</span> Loopholes in the Financial System</h2>
+      <div class="grid">
+        <article class="card" data-cat="b"><p class="meta">Factor 7 · Category B</p><h3>Mule accounts</h3>
+          <details><summary>Read factor 7</summary><p>Mule accounts. Ordinary people are hired to open accounts in their own names for just a few hundred to two thousand baht. Victims’ money flows in, then is withdrawn or transferred onward within minutes. By the time police track it down, they find only the account owner — not the mastermind.</p></details></article>
+        <article class="card" data-cat="b"><p class="meta">Factor 8 · Category B</p><h3>Instant transfers around the clock</h3>
+          <details><summary>Read factor 8</summary><p>Instant transfers around the clock. The real-time transfer system is far faster than banks’ account-freezing procedures. The money is split and moved through several layers within minutes, while coordinating a freeze takes much longer than that.</p></details></article>
+        <article class="card" data-cat="b"><p class="meta">Factor 9 · Category B</p><h3>Converting money into crypto, gold, and assets</h3>
+          <details><summary>Read factor 9</summary><p>Converting money into crypto, gold, and assets. Cash withdrawn from mule accounts is used to buy crypto through exchange shops or peer-to-peer trades, then sent across borders with just a few clicks of a digital wallet, or used to buy gold and assets for resale — breaking the money trail inside the banking system.</p></details></article>
+        <article class="card" data-cat="b"><p class="meta">Factor 10 · Category B</p><h3>Nominee companies and corporate mule accounts</h3>
+          <details><summary>Read factor 10</summary><p>Nominee companies and corporate mule accounts. Shell companies are registered to appear legitimate, able to receive large sums without attracting the attention a personal account would, and used to draw up fake contracts to support the money movement.</p></details></article>
+      </div>
+    </section>
+
+    <section class="cat" id="cat-c" data-cat="c">
+      <h2><span class="file">category-c.md —</span> Loopholes in Telecommunications and Technology</h2>
+      <div class="grid">
+        <article class="card" data-cat="c"><p class="meta">Factor 11 · Category C</p><h3>Mule SIMs and SIM boxes</h3>
+          <details><summary>Read factor 11</summary><p>Mule SIMs and SIM boxes. Mule SIMs and signal-conversion devices (SIM boxes) make calls from overseas display as domestic numbers, so victims believe a Thai agency is calling them.</p></details></article>
+        <article class="card" data-cat="c"><p class="meta">Factor 12 · Category C</p><h3>Spoofed caller ID</h3>
+          <details><summary>Read factor 12</summary><p>Spoofed caller ID. Spoofed caller ID imitates the numbers of banks, police, and government agencies.</p></details></article>
+        <article class="card" data-cat="c"><p class="meta">Factor 13 · Category C</p><h3>AI deepfakes</h3>
+          <details><summary>Read factor 13</summary><p>AI deepfakes. Criminals use artificial intelligence to fake voices and video images (deepfakes), impersonating relatives, bosses, or officials.</p></details></article>
+        <article class="card" data-cat="c"><p class="meta">Factor 14 · Category C</p><h3>Fake applications and phishing links</h3>
+          <details><summary>Read factor 14</summary><p>Fake applications and phishing links. Fake applications and phishing links sent via SMS and social media drain money or steal data from victims’ devices.</p></details></article>
+      </div>
+    </section>
+
+    <section class="cat" id="cat-d" data-cat="d">
+      <h2><span class="file">category-d.md —</span> Leaked Personal Data</h2>
+      <div class="grid">
+        <article class="card" data-cat="d"><p class="meta">Factor 15 · Category D</p><h3>Citizens’ databases leak and are traded</h3>
+          <details><summary>Read factor 15</summary><p>Citizens’ databases leak and are traded. Gangs buy lists complete with names, phone numbers, and financial data, letting them call and speak as if they know the victim well; the accurate details make victims believe them, and they can precisely target people with money or the elderly.</p></details></article>
+      </div>
+    </section>
+
+    <section class="cat" id="cat-e" data-cat="e">
+      <h2><span class="file">category-e.md —</span> Public-Side Factors</h2>
+      <div class="grid">
+        <article class="card" data-cat="e"><p class="meta">Factor 16 · Category E</p><h3>Low digital and financial literacy</h3>
+          <details><summary>Read factor 16</summary><p>Low digital and financial literacy. Older people and those unfamiliar with technology cannot tell fake numbers and fake websites from real ones. Gangs use fear — threatening that an account will be frozen or that there is a legal case — pressuring victims to transfer money “for verification” immediately, without consulting anyone.</p></details></article>
+        <article class="card" data-cat="e"><p class="meta">Factor 17 · Category E</p><h3>Debt problems and insufficient income</h3>
+          <details><summary>Read factor 17</summary><p>Debt problems and insufficient income. People who need money are lured into selling bank accounts and SIMs as extra income, or tricked into border jobs with high-salary offers; when they arrive, their documents are seized and they are forced to do scam work. The cycle therefore always has fresh recruits.</p></details></article>
+        <article class="card" data-cat="e"><p class="meta">Factor 18 · Category E</p><h3>Fake investment ads on social media</h3>
+          <details><summary>Read factor 18</summary><p>Fake investment ads on social media. Ads are bought impersonating famous investors or news outlets, showing fake returns, luring victims into chat groups with shills who confirm they really got paid — before the big sum is taken.</p></details></article>
+      </div>
+    </section>
+
+    <section class="cat" id="cat-f" data-cat="f">
+      <h2><span class="file">category-f.md —</span> Law Enforcement</h2>
+      <div class="grid">
+        <article class="card" data-cat="f"><p class="meta">Factor 19 · Category F</p><h3>Slow cross-border coordination</h3>
+          <details><summary>Read factor 19</summary><p>Slow cross-border coordination. The masterminds are abroad; requesting data, issuing warrants, and extradition take months to years, while the money and digital evidence vanish within days.</p></details></article>
+        <article class="card" data-cat="f"><p class="meta">Factor 20 · Category F</p><h3>Corruption and well-connected grey capital</h3>
+          <details><summary>Read factor 20</summary><p>Corruption and well-connected grey capital. Networks pay off officials at certain points in exchange for investigation information, delays, or protection for front businesses. Network takedowns therefore leak and never go all the way.</p></details></article>
+        <article class="card" data-cat="f"><p class="meta">Factor 21 · Category F</p><h3>Laws lag behind technology</h3>
+          <details><summary>Read factor 21</summary><p>Laws lag behind technology. New techniques, such as cross-system crypto transfers and AI voice cloning, arrive before the laws and the officers’ tools. Gangs exploit the gap while offenses and procedures are still undefined.</p></details></article>
+      </div>
+    </section>
+
+    <section class="cat" id="cat-g" data-cat="g">
+      <h2><span class="file">category-g.md —</span> Migrant Workers</h2>
+      <div class="grid">
+        <article class="card" data-cat="g"><p class="meta">Factor 22 · Category G</p><h3>Informal workers used to open mule accounts and sell SIMs</h3>
+          <details><summary>Read factor 22</summary><p>Informal workers used to open mule accounts and sell SIMs. Workers without documents or with irregular status sit loosely in the registration system; they are hired, or their identities are used, to open accounts and SIMs. When something happens they are hard to trace, and the workers themselves are afraid to file complaints.</p></details></article>
+        <article class="card" data-cat="g"><p class="meta">Factor 23 · Category G</p><h3>Human trafficking luring workers into scam centers</h3>
+          <details><summary>Read factor 23</summary><p>Human trafficking luring workers into scam centers. Fake job ads, such as high-paying chat-admin jobs, lure migrant workers to border scam centers, where their passports are seized and they are forced to scam victims of their own nationality using prepared scripts.</p></details></article>
+        <article class="card" data-cat="g"><p class="meta">Factor 24 · Category G</p><h3>Hard-to-verify identities used as proxy holders</h3>
+          <details><summary>Read factor 24</summary><p>Hard-to-verify identities used as proxy holders. Having no clear record in the Thai system lets a worker’s name be used to hold accounts and assets in place of the mastermind, and the real name-owner is hard to trace.</p></details></article>
+        <article class="card" data-cat="g"><p class="meta">Factor 25 · Category G</p><h3>Illegal labour brokers linked to criminal networks</h3>
+          <details><summary>Read factor 25</summary><p>Illegal labour brokers linked to criminal networks. Broker networks already have routes to move people and channels to move money, so they are extended to transport people, money, and equipment for the gangs.</p></details></article>
+        <article class="card" data-cat="g"><p class="meta">Factor 26 · Category G</p><h3>Migrant workers become victims themselves</h3>
+          <details><summary>Read factor 26</summary><p>Migrant workers become victims themselves. They are cheated with fake “visa and work-permit fees,” or have cuts taken from money they send home, because they fear the authorities and do not know complaint channels.</p></details></article>
+      </div>
+    </section>
+
+    <section class="cat" id="cat-h" data-cat="h">
+      <h2><span class="file">category-h.md —</span> Illegal Acquisition of Thai Citizenship and Identity Documents</h2>
+      <div class="grid">
+        <article class="card" data-cat="h"><p class="meta">Factor 27 · Category H</p><h3>Obtaining ID cards and citizenship illegally</h3>
+          <details><summary>Read factor 27</summary><p>Obtaining ID cards and citizenship illegally. With genuine Thai documents issued by the real system but obtained corruptly, they can open accounts, buy SIMs, register companies, and buy land in their own names — no need to rely on mule accounts anymore.</p></details></article>
+        <article class="card" data-cat="h"><p class="meta">Factor 28 · Category H</p><h3>Appearing as “Thai” in government databases</h3>
+          <details><summary>Read factor 28</summary><p>Appearing as “Thai” in government databases. Banks and agencies see only registration-correct data, so investigations stop at that person instead of tracing through to the foreign network behind them.</p></details></article>
+        <article class="card" data-cat="h"><p class="meta">Factor 29 · Category H</p><h3>One ID card unlocks phone numbers, a passport, and high-level identity transactions</h3>
+          <details><summary>Read factor 29</summary><p>One ID card unlocks phone numbers, a passport, and high-level identity transactions. A single ID card extends into a passport, house registration, driving licence, and bank accounts — a full set used to verify identity on foreign platforms and conduct high-value transactions.</p></details></article>
+        <article class="card" data-cat="h"><p class="meta">Factor 30 · Category H</p><h3>Corruption of registry officials</h3>
+          <details><summary>Read factor 30</summary><p>Corruption of registry officials. Officials who take benefits are the point that makes “genuine but illegally obtained” documents possible in batches, repeatedly.</p></details></article>
+      </div>
+      <p class="note">*For the categories “G”, “H”, and “K”, please see the video on my website: <a href="https://www.thaiinfowatch.com" target="_blank" rel="noopener">www.thaiinfowatch.com</a> &gt; Updates &gt; The former Thai PM illegally granted Thai citizenship to Chinese nationals / anyone willing to pay for it.</p>
+    </section>
+
+    <section class="cat" id="cat-i" data-cat="i">
+      <h2><span class="file">category-i.md —</span> Fake-Parent Registration</h2>
+      <div class="grid">
+        <article class="card" data-cat="i"><p class="meta">Factor 31 · Category I</p><h3>Registering as the child of Thai nationals, with backdated birth registration</h3>
+          <details><summary>Read factor 31</summary><p>Registering as the child of Thai nationals, with backdated birth registration. Thais who are not the real parents are hired to sign birth certifications, producing a birth certificate that looks correct from the very start.</p></details></article>
+        <article class="card" data-cat="i"><p class="meta">Factor 32 · Category I</p><h3>Extending into a full set of ID cards and identity documents</h3>
+          <details><summary>Read factor 32</summary><p>Extending into a full set of ID cards and identity documents. The birth certificate leads to house registration and a first ID card; every step is a genuine document in the system, with no forgery to detect.</p></details></article>
+        <article class="card" data-cat="i"><p class="meta">Factor 33 · Category I</p><h3>Broker rings supplying “fake parents” with certifying officials</h3>
+          <details><summary>Read factor 33</summary><p>Broker rings supplying “fake parents” with certifying officials. Brokers find Thais to act as parents and coordinate officials to certify continuously; a single Thai person is used as the “father or mother” of dozens of foreign children.</p></details></article>
+        <article class="card" data-cat="i"><p class="meta">Factor 34 · Category I</p><h3>Perfect origin documents, indistinguishable from real Thais</h3>
+          <details><summary>Read factor 34</summary><p>Perfect origin documents, indistinguishable from real Thais. Because the documents arise from the real process rather than forgery, checking requires investigating the actual relationships, which takes a very long time.</p></details></article>
+      </div>
+    </section>
+
+    <section class="cat" id="cat-j" data-cat="j">
+      <h2><span class="file">category-j.md —</span> Hiring Thais to Register Marriages (Sham Marriages)</h2>
+      <div class="grid">
+        <article class="card" data-cat="j"><p class="meta">Factor 35 · Category J</p><h3>Buying spouse status without actually living together</h3>
+          <details><summary>Read factor 35</summary><p>Buying spouse status without actually living together. Paying a Thai national to register a marriage in order to gain legal status immediately.</p></details></article>
+        <article class="card" data-cat="j"><p class="meta">Factor 36 · Category J</p><h3>Used for visas, long-term stay, work permits, and a path to citizenship</h3>
+          <details><summary>Read factor 36</summary><p>Used for visas, long-term stay, work permits, and a path to citizenship. Marriage status is used to apply for a spouse visa, stay long-term, obtain a work permit, and count time toward permanent residence and citizenship.</p></details></article>
+        <article class="card" data-cat="j"><p class="meta">Factor 37 · Category J</p><h3>The Thai spouse as a front holding land, houses, and company shares</h3>
+          <details><summary>Read factor 37</summary><p>The Thai spouse as a front holding land, houses, and company shares. Network assets sit in the Thai spouse’s name in proper legal form, in place of assets foreigners cannot hold directly.</p></details></article>
+        <article class="card" data-cat="j"><p class="meta">Factor 38 · Category J</p><h3>Brokers offering a full-service package</h3>
+          <details><summary>Read factor 38</summary><p>Brokers offering a full-service package. Businesses find Thais willing to register, prepare documents, and take them through the process as a package, making it repeatable at scale.</p></details></article>
+      </div>
+    </section>
+
+    <section class="cat" id="cat-k" data-cat="k">
+      <h2><span class="file">category-k.md —</span> Clean-Energy, Solar, and Smart-City Projects</h2>
+      <div class="grid">
+        <article class="card" data-cat="k"><p class="meta">Factor 39 · Category K</p><h3>Money laundering through power plants and long-term power-purchase contracts with the state</h3>
+          <details><summary>Read factor 39</summary><p>Money laundering through power plants and long-term power-purchase contracts with the state. Dirty money is put in as investment in projects holding 20–25-year power purchase agreements; the contract income becomes “auditable business income,” so the money looks clean and can be borrowed against further.</p></details></article>
+        <article class="card" data-cat="k"><p class="meta">Factor 40 · Category K</p><h3>Procurement corruption in large project budgets</h3>
+          <details><summary>Read factor 40</summary><p>Procurement corruption in large project budgets. Large budgets pull nominee companies from the same network into contracts, with inflated prices and kickbacks shared around.</p></details></article>
+        <article class="card" data-cat="k"><p class="meta">Factor 41 · Category K</p><h3>Fake projects used as investment bait</h3>
+          <details><summary>Read factor 41</summary><p>Fake projects used as investment bait. “Solar farm shares” or high-return energy funds are sold to the public although no real project exists; early returns are paid from new investors’ money — a Ponzi scheme in clean-energy clothing.</p></details></article>
+        <article class="card" data-cat="k"><p class="meta">Factor 42 · Category K</p><h3>Nominee land-buying around project areas</h3>
+          <details><summary>Read factor 42</summary><p>Nominee land-buying around project areas. Solar projects need large land plots; networks use nominees — both hired spouses and fake citizens — to buy up land around project sites in advance, waiting to resell to the project at high prices.</p></details></article>
+        <article class="card" data-cat="k"><p class="meta">Factor 43 · Category K</p><h3>Fake carbon credits and double-selling</h3>
+          <details><summary>Read factor 43</summary><p>Fake carbon credits and double-selling. Credits whose origins are hard to verify are created with no real emissions reduction, or sold repeatedly — paper assets used to move money and deceive investors.</p></details></article>
+        <article class="card" data-cat="k"><p class="meta">Factor 44 · Category K</p><h3>Smart-city data and CCTV systems falling into risky network hands</h3>
+          <details><summary>Read factor 44</summary><p>Smart-city data and CCTV systems falling into risky network hands. Contracts for camera installation, data centers, and citizen databases, if they land with companies linked to grey or foreign networks, would put the facial data and movements of an entire city in the hands of bad actors, to be extended into scamming or spying.</p></details></article>
+      </div>
+    </section>
+
+    <p class="closing">44 factors. 11 categories. One industry — who controls it, and who benefits?</p>
+    <footer>THAIINFOWATCH</footer>
+  </main>
+</div>
+<script>
+  (function () {
+    var q = document.getElementById('q');
+    var sel = document.getElementById('catFilter');
+    var count = document.getElementById('count');
+    var empty = document.getElementById('empty');
+    var cards = Array.prototype.slice.call(document.querySelectorAll('.card'));
+    var sections = Array.prototype.slice.call(document.querySelectorAll('section.cat'));
+    function apply() {
+      var term = q.value.trim().toLowerCase();
+      var cat = sel.value;
+      var shown = 0;
+      cards.forEach(function (card) {
+        var okCat = !cat || card.getAttribute('data-cat') === cat;
+        var okTerm = !term || card.textContent.toLowerCase().indexOf(term) !== -1;
+        var show = okCat && okTerm;
+        card.hidden = !show;
+        if (show) shown++;
+      });
+      sections.forEach(function (sec) {
+        var any = sec.querySelector('.card:not([hidden])');
+        sec.hidden = !any;
+      });
+      count.textContent = 'Showing ' + shown + ' of 44 factors';
+      empty.style.display = shown === 0 ? 'block' : 'none';
+    }
+    q.addEventListener('input', apply);
+    sel.addEventListener('change', apply);
+    document.getElementById('expandAll').addEventListener('click', function () {
+      document.querySelectorAll('.card:not([hidden]) details').forEach(function (d) { d.open = true; });
+    });
+    document.getElementById('collapseAll').addEventListener('click', function () {
+      document.querySelectorAll('.card details').forEach(function (d) { d.open = false; });
+    });
+  })();
+</script>
+</body>
+</html>
