@@ -19,7 +19,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Mali:wght@300;400;600;700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;background:#121212;color:#c8c8c8;font-family:'SF Mono',Menlo,Monaco,Consolas,'Liberation Mono','Mali',monospace;font-weight:300;font-size:13px;line-height:1.6}
+body{margin:0;background:#1e1e1c;color:#c8c8c8;font-family:'SF Mono',Menlo,Monaco,Consolas,'Liberation Mono','Mali',monospace;font-weight:300;font-size:13px;line-height:1.6}
 body.th{font-family:'Mali','SF Mono',Menlo,Monaco,Consolas,monospace}
 .layout{display:grid;grid-template-columns:230px minmax(0,1fr);gap:44px;max-width:1280px;margin:auto;padding:36px 28px 60px}
 /* left commits rail */
@@ -29,7 +29,7 @@ body.th{font-family:'Mali','SF Mono',Menlo,Monaco,Consolas,monospace}
 .rail ol:before{content:"";position:absolute;left:6px;top:8px;bottom:8px;width:1px;background:#4d4d4d}
 .rail li{position:relative;padding:0 0 26px 30px}
 .rail li:last-child{padding-bottom:4px}
-.rail .dot{position:absolute;left:0;top:4px;width:13px;height:13px;border-radius:50%;border:2px solid #f2f2f2;background:#121212}
+.rail .dot{position:absolute;left:0;top:4px;width:13px;height:13px;border-radius:50%;border:2px solid #f2f2f2;background:#1e1e1c}
 .rail li.fill .dot{background:#f2f2f2}
 .rail li.coral .dot{border-color:#bfbfbf}
 .rail li.green .dot{border-color:#d9d9d9;background:#d9d9d9}
@@ -43,11 +43,11 @@ body.th h1{font-family:'Mali','SF Mono',Menlo,Monaco,Consolas,monospace;letter-s
 #intro{font-size:16px;line-height:1.65;color:#c8c8c8;max-width:62ch;margin:0 0 8px}
 .rule{border:0;border-top:1px solid #2e2e2e;margin:26px 0}
 .bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0 22px}
-button,input,select{background:#1a1a1a;color:#e6e6e6;border:1px solid #333333;border-radius:8px;padding:7px 11px;font:inherit;font-size:12px;font-weight:300}
+button,input,select{background:#262622;color:#e6e6e6;border:1px solid #333333;border-radius:8px;padding:7px 11px;font:inherit;font-size:12px;font-weight:300}
 button{cursor:pointer}button.on{border-color:#f2f2f2;color:#ffffff}
 input:focus,select:focus,button:focus{outline:1px solid #f2f2f2;outline-offset:1px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
-.card{background:#1a1a1a;border:1px solid #2e2e2e;border-radius:14px;overflow:hidden}
+.card{background:#262622;border:1px solid #2e2e2e;border-radius:14px;overflow:hidden}
 .card img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}.pad{padding:13px 15px}
 .tag{color:#f2f2f2;font-size:10px;letter-spacing:.14em;text-transform:uppercase}
 .credit{color:#999999;font-size:10px}
@@ -58,13 +58,13 @@ details{margin-top:9px;border-top:1px solid #2a2a2a;padding-top:8px}
 summary{cursor:pointer;color:#bfbfbf;font-size:12px}
 .lbl{color:#d9d9d9;font-size:10px;letter-spacing:.14em;text-transform:uppercase;margin-top:11px}
 section{margin:38px 0}
-.panel{background:#1a1a1a;border:1px solid #2e2e2e;border-radius:14px;padding:18px 20px}
+.panel{background:#262622;border:1px solid #2e2e2e;border-radius:14px;padding:18px 20px}
 .map{width:100%;border-radius:10px;margin:8px 0;display:block}
 li{margin:6px 0}ul{padding-left:18px}
 .final{font-family:-apple-system,'Helvetica Neue',Arial,'Mali',sans-serif;font-size:clamp(20px,2.6vw,30px);font-weight:600;line-height:1.35;color:#f2f2f2;border-left:3px solid #d9d9d9;padding-left:18px;margin:0 0 16px}
 a{color:#f2f2f2}strong,b{font-weight:600;color:#f2f2f2}
 @media(max-width:820px){.layout{grid-template-columns:1fr;gap:8px;padding:24px 16px 48px}.rail{position:static}.rail ol{display:flex;flex-wrap:wrap;gap:4px 18px}.rail ol:before{display:none}.rail li{padding:0 0 10px 22px}.rail .hash{display:inline;margin-left:6px}h1{max-width:none}}
-</style><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet"><style>h1,h2,h3{font-family:"JetBrains Mono",ui-monospace,monospace!important;color:#aec46a!important}</style></head><body><div class="layout">
+</style><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet"><style>h1,h2,h3{font-family:"JetBrains Mono",ui-monospace,monospace!important;color:#aec46a!important}</style><style id="warm-dark-grey-bg">body{background:#1e1e1c!important}</style></head><body><div class="layout">
 <nav class="rail"><h4>Commits on main</h4><ol>
 <li class="fill"><span class="dot"></span><a href="#top">22 incidents</a><span class="hash">22inc · HEAD</span></li>
 <li><a href="#incidents"><span class="dot"></span>Incidents</a><span class="hash">16 fire · 3 flood</span></li>

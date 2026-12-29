@@ -14,12 +14,12 @@
   html { scroll-behavior: smooth; }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
   body {
-    margin: 0; background: #121212; color: #e8e8e8;
+    margin: 0; background: #1e1e1c; color: #e8e8e8;
     font-family: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, "Mali", monospace;
     font-size: 15px; line-height: 1.65;
     padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
   }
-  ::selection { background: #e8e8e8; color: #121212; }
+  ::selection { background: #e8e8e8; color: #1e1e1c; }
   a { color: #e8e8e8; }
   button, select, summary, input { min-height: 2.25rem; font: inherit; }
   .wrap {
@@ -37,7 +37,7 @@
   .rail li:last-child { padding-bottom: 0; }
   .rail .dot {
     position: absolute; left: 0; top: 5px; width: 13px; height: 13px; border-radius: 50%;
-    border: 2px solid #cfcfcf; background: #121212;
+    border: 2px solid #cfcfcf; background: #1e1e1c;
   }
   .rail li.head .dot, .rail li.merge .dot { background: #e8e8e8; }
   .rail a { text-decoration: none; display: block; padding: 2px 0; }
@@ -58,11 +58,11 @@
     border-top: 1px solid #2e2e2e;
   }
   .toolbar input[type="search"] {
-    flex: 1 1 220px; background: #1a1a1a; border: 1px solid #2e2e2e; border-radius: 9px;
+    flex: 1 1 220px; background: #262622; border: 1px solid #2e2e2e; border-radius: 9px;
     color: #e8e8e8; padding: 9px 14px; font-size: 14px; min-width: 0;
   }
   .toolbar select, .toolbar button {
-    background: #1a1a1a; border: 1px solid #2e2e2e; border-radius: 9px; color: #e8e8e8;
+    background: #262622; border: 1px solid #2e2e2e; border-radius: 9px; color: #e8e8e8;
     padding: 9px 14px; font-size: 14px; cursor: pointer;
   }
   .toolbar button:hover, .toolbar select:hover { border-color: #4a4a4a; }
@@ -77,7 +77,7 @@
   section.cat > h2 .file { color: #8a9a5b; font-weight: 500; }
   .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
   .card {
-    background: #1a1a1a; border: 1px solid #2e2e2e; border-radius: 14px; padding: 20px 20px 14px;
+    background: #262622; border: 1px solid #2e2e2e; border-radius: 14px; padding: 20px 20px 14px;
     display: flex; flex-direction: column;
   }
   .card .meta { font-size: 11px; letter-spacing: .22em; text-transform: uppercase; color: #9a9a9a; }
@@ -96,12 +96,12 @@
   .card summary:hover { color: #fff; }
   .card details p { color: #c9c9c9; font-size: 14.5px; line-height: 1.75; margin: 8px 0 10px; }
   .note {
-    background: #1a1a1a; border: 1px solid #2e2e2e; border-radius: 14px;
+    background: #262622; border: 1px solid #2e2e2e; border-radius: 14px;
     padding: 22px 24px; margin-top: 20px; color: #c9c9c9; font-size: 14.5px; line-height: 1.8;
   }
   .note a { text-underline-offset: 4px; }
   .empty {
-    display: none; background: #1a1a1a; border: 1px solid #2e2e2e; border-radius: 14px;
+    display: none; background: #262622; border: 1px solid #2e2e2e; border-radius: 14px;
     padding: 26px 24px; margin-top: 40px; color: #c9c9c9;
   }
   .closing {
@@ -124,7 +124,7 @@
     h1 { max-width: none; }
   }
 </style>
-</head>
+<style id="warm-dark-grey-bg">body{background:#1e1e1c!important}</style></head>
 <body>
 <div class="wrap">
   <nav class="rail" aria-label="Categories">
